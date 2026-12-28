@@ -2,13 +2,13 @@
 
 **Planning snapshot · 2026-12-28 · LJay · English WoW Forever**
 
-**Decision requested** — approve the proposed order and separately authorize [Slice 01](docs/slices/01-rogue-bar.md). Approval of the roadmap grants no permission to implement other slices.
+**Approved · 2026-12-28** — LJay approved the roadmap and chose A for [Slice 01](docs/slices/01-rogue-bar.md), with quiet login on other classes.
 
 | Roadmap approval | Active slice | Progress | Next permitted work |
 | --- | --- | --- | --- |
-| Pending | None | 0 of 39 core slices Finished | Planning only until LJay approves 01 |
+| Approved | 01 · Verify | 0 of 39 core slices Finished | Verify Forever startup and offline test prerequisites |
 
-**Resume here.** The folder began empty without a Git repository. Only Markdown planning files exist. All references were reviewed. No live client, code, tests, installation or release work has been performed. The only detailed specification is [01](docs/slices/01-rogue-bar.md). Read [engineering rules](AGENTS.md), [research and design](docs/RESEARCH.md) and [data proposals](docs/DATA.md).
+**Resume here.** Work only on [01](docs/slices/01-rogue-bar.md). Read [engineering rules](AGENTS.md), [research and design](docs/RESEARCH.md) and [data proposals](docs/DATA.md).
 
 ## How to read the plan
 
@@ -16,14 +16,20 @@ Work down the numbered rows, one explicit approval at a time. Dependencies are d
 
 The **Stage** column stays blank (—) until approval. The four stages are **Build** (unstarted), **Verify** (investigate and document), **Finish** (implement and prove), and **Finished** (complete). Planning, approval and priority are not stages. Update this table, the header and the individual specification together. Never advance to another slice automatically.
 
+## Class access
+
+Every character can use /wlp. Slice 01 gives rogues a visible installation bar and other classes an on-demand version view. Slice 33 adds personal lockbox and junkbox statistics for every class, including a box unlocked by someone else and then opened by its owner. Slice 34 adds Personal Loot CSV. Slice 37 adds personal history and totals. Tracking works with the window hidden and the shop closed.
+
+Only rogues get the shop, service settings and commands, customer jobs, skill and picking controls, mail orders, pickpocketing and business reports. Check class before registering those events or running an action. Apply the same limits to shortcuts, help, tours and storage. Each slice below inherits these access rules.
+
 ### P0 · Minimal addon and customer detection
 
 | # | Player outcome and proof | Needs | Approval | Stage |
 | --- | --- | --- | --- | --- |
-| [01](docs/slices/01-rogue-bar.md) | **Check the installation.** A rogue sees one two-row version bar and can hide or restore it with /wlp. Other classes see nothing. Local test package only. | None | Requested | — |
-| 02 | **Open and close shop.** Start closed. A click, /wlp open or /wlp close changes state. Show elapsed time while open. Use /wlp bar to hide or restore the bar without changing shop state. | 01 | Pending | — |
+| [01](docs/slices/01-rogue-bar.md) | **Check the installation on any class.** A rogue sees the two-row version bar at login. Other classes can open the personal view with /wlp. Verify the class boundary on character changes. | None | Approved 2026-12-28 | Verify |
+| 02 | **Open and close shop as a rogue.** Start closed. A click, /wlp open or /wlp close changes state. Show elapsed time while open. Use /wlp bar to hide or restore the bar without changing shop state. Verify that other classes get only personal commands and controls. | 01 | Pending | — |
 | 03 | **Find a first buyer in Trade.** While open, show a clear English service request with sender and age. Exclude own lines, sellers, recruitment, unrelated questions, ignored players and duplicate deliveries. Closing stops intake. | 02 | Pending | — |
-| 04 | **Choose where to listen.** /wlp opens left-navigation settings. /wlp bar remains the explicit bar control. Select General, Trade, Services, TradeLocal, Say, Yell, Guild and direct whispers independently. Verify channel renumbering and saved choices. | 03 | Pending | — |
+| 04 | **Choose where to listen.** On rogues, /wlp opens left-navigation settings and /wlp bar controls the bar. Select General, Trade, Services, TradeLocal, Say, Yell, Guild and direct whispers independently. Verify renumbering and saved choices. Other classes retain the personal view. | 03 | Pending | — |
 | 05 | **Read the request correctly.** Recognize links, names, slang and explicit rank or quantity. Give clear buyers and plausible manual leads distinct labels. Explain excluded offers and unrelated lines through a local preview without sending or recording anything. | 04 | Pending | — |
 | 06 | **Handle travel and AFK.** Show the current city, offer a decision on departure, close on confirmed AFK by default and require explicit reopening. Check transfers, loading screens and stale prompts. | 02, 04 | Pending | — |
 
@@ -74,11 +80,11 @@ Before the first persistent setting in 04, and before each new record or export,
 | --- | --- | --- | --- | --- |
 | 31 | **Register customer mail.** Review collected boxes, sender and confirmed attached tips, even with an empty letter or no tip. Persist separate custody across reloads. Require resolution of ambiguous copies before addon opening actions. | 08, 19 | Pending | — |
 | 32 | **Return customer boxes.** Unlock identified customer items only. Review remaining counts, handle partial returns and confirm successful sends to the original sender. Canceled drafts change nothing. No automated opening, mailing or sale. | 17, 31 | Pending | — |
-| 33 | **Use My boxes.** Pick or open one verified personal lockbox or junkbox per click. Show separate unlocks, openings, received stacks and coins. Enforce custody checks for every addon action, including shortcuts. | 08, 32 | Pending | — |
-| 34 | **Copy Personal Loot CSV.** Reconcile collected quantities, partially looted boxes, confirmed openings and coins with My boxes. | 26, 33 | Pending | — |
+| 33 | **Track My boxes on every class.** Show personal lockbox and junkbox openings, received stacks and coins by box type in Stats. Test a non-rogue using the native bag interface after another player unlocks the box. On rogues, track unlocks separately and offer one verified personal pick or open per click with custody checks on every shortcut. | 01, 08, 32 | Pending | — |
+| 34 | **Copy Personal Loot CSV on every class.** Reconcile collected quantities, partial loot, confirmed openings and coins with My boxes. Check the copy dialog on a character with personal access only. | 26, 33 | Pending | — |
 | 35 | **Track Pick Pocket.** Show confirmed items and money for successful attempts. Distinguish rapid macros, changed targets, regular corpse loot and the later opening of a looted junkbox. | 33 | Pending | — |
 | 36 | **Copy Pickpocketing CSV.** Reconcile successful looted pockets, stacks and currency without double counting. | 26, 35 | Pending | — |
-| 37 | **Review statistics and activity.** Compare day and lifetime views with exports. Search recent jobs. Review and confirm scoped history clearing without affecting settings, other categories, invite protections or unresolved orders. | 26–30, 32, 34, 36 | Pending | — |
+| 37 | **Review statistics and activity.** Every class can review daily and lifetime personal box loot and clear its own history with confirmation. Rogues can also search jobs and review service and Pick Pocket totals. Verify export reconciliation, category isolation and protection of outstanding orders. | 26–30, 32, 34, 36 | Pending | — |
 | 38 · Opt | **Allow a strict first invite.** Default OFF. Require explicit service intent, verified local customer, known sufficient skill, eligible channel, permissions, clear block and ignore checks and no previous attempt. Prove no automatic retry after manual attempts, decline, expiry, reload or reopen. Any uncertainty keeps the action manual. | 10, 13, 21, 25, 37 | Not selected | — |
 | 39 | **Learn the addon.** A replayable tour, contextual help, settings shortcuts and recovery for a hidden bar guide the player through real controls. Touring cannot contact anyone or write business history. | 37 | Pending | — |
 | 40 | **Install a verified local package.** Follow English install, backup, upgrade, privacy, data and troubleshooting instructions on a clean test copy. Validate the exact version, ZIP layout, notices and regression checklist. No publication. | 39 | Pending | — |
@@ -116,6 +122,6 @@ A small event handler reads WoW data and passes ordinary values to a decision fu
 
 ### Decisions for the next session
 
-- The proposed first bar is an installation check. Slice 02 adds /wlp bar as a stable shortcut. Slice 04 changes bare /wlp to open settings, matching the screenshot. Revisit that transition before building 04.
+- The proposed first bar is an installation check. Slice 02 adds /wlp bar for rogues. Slice 04 changes bare /wlp to open rogue settings. On other classes /wlp opens the personal view, which becomes My boxes in 33.
 - The working platform target is Forever 1.60.1 with interface 16001, subject to live confirmation. Python 3.12 appeared on PATH in planning. No Lua, LuaJIT or luac command was found there. Verify an available local runner after approval. No dependencies were installed.
 - The first persistence discussion belongs to 04. The proposed rolling five-minute grouping, privacy choices and treatment of mail in reports are recorded in [DATA.md](docs/DATA.md). They are not schema approval.

@@ -59,6 +59,10 @@ A confirmed completion at 12:00 and another at 12:05 for the same customer form 
 
 ### Loot reconciliation
 
+Every class can record and review personal lockbox and junkbox loot and copy Personal Loot CSV. Propose per-character totals for the first version, subject to the storage discussion. Keep the character's own receipts separate from rogue service, customer mail and Pick Pocket records. A rogue's personal box follows the same evidence rules as any other character's.
+
+For example, a mage has a rogue unlock a personal box, then opens it from a bag with the addon window hidden. Count one confirmed opening and the mage's verified items and copper. Leave the mage's unlock field blank when the unlock was performed elsewhere. Check a reload and a switch back to the rogue for duplicate or misattributed receipts. A lockbox acquired through Pick Pocket contributes its later contents only to Personal Loot.
+
 For both loot exports, keep a stable summary key for episodes without item detail. On a later confirmed item, replace the summary in the next snapshot. Put the episode count, action flags and coin amount on one deterministic first row only. Leave repeat amounts blank. Include observed stack quantity per item row. An unknown coin amount stays blank on every row. Separate known vendor estimates from received currency if estimates are ever approved.
 
 A box producing three of one item and two of another plus 215 copper yields two rows, five units, one opening and 215 copper total. A slot clear, chat receipt and matching inventory increase for the same stack are three observations of one receipt. An increase in player wealth alone supplies no evidence of its source.

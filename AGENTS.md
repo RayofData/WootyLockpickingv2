@@ -2,7 +2,7 @@
 
 **Author LJay · English WoW Forever · Lua · /wlp**
 
-Build a fresh, understandable addon for rogues running a lockpicking service. Explain behavior, assumptions and results in plain English to a maintainer with a Python and data science background. Never require the maintainer to read Lua to understand a decision.
+Build a fresh, understandable addon for players tracking personal lockbox loot on any class and for rogues running a lockpicking service. Explain behavior, assumptions and results in plain English to a maintainer with a Python and data science background. Never require the maintainer to read Lua to understand a decision.
 
 ## Resume before changing anything
 
@@ -35,7 +35,8 @@ For each slice, create one numbered specification when requested. Include object
 
 ## Player control and data accuracy
 
-- Only a verified rogue gets commands, UI, persistent writes or service activity. Before that allow only the minimum startup check. Starting or displaying the addon must not open the shop, advertise or invite.
+- Every class gets /wlp and, when available, personal box loot statistics and the Personal Loot export. Track verified personal openings independently of shop state, window visibility, lockpicking skill and who unlocked the box.
+- Enable shop, customer service, Pick Lock, Pick Pocket and business reporting only for a verified ROGUE. Apply the class check to navigation, controls, command dispatch, event registration, data access and actions. Treat missing class evidence as personal access only. Start each session with the shop closed. Check rogue → other class → rogue transitions for stale controls and mixed totals.
 - Separate listening, board visibility, notifications, invitations and reporting. Reject self, disabled channels, blocked or ignored sources, unrelated chat, recruitment and item sales. Separate offers from customers. Recheck eligibility and identity immediately before an action. Unknown facts stay unknown.
 - Ads and trade acceptance always require the player's deliberate action. Keep invitations manual unless the separate strict option is approved and explicitly enabled. Default **OFF**. No ambiguous, keyword-only or ad-window-only auto-invites. Never automatically reinvite, retry or decline invitations. Respect combat, group, channel, location, skill, block and ignore checks.
 - Record a sale only from verified completed service. Group qualifying trades for the same customer within five minutes. Estimates, requests, invitations, suggested prices, pending money, an unlock click or a closed window cannot create sales. Never infer a payment from a balance change alone.
