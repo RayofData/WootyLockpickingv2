@@ -6,9 +6,9 @@
 
 | Roadmap approval | Active slice | Progress | Next permitted work |
 | --- | --- | --- | --- |
-| Approved | 01 · Finish | 0 of 39 core slices Finished | Verify 0.1.0-dev.1 in Forever on a rogue and another class |
+| Approved | None | 1 of 39 core slices Finished | Present Slice 02 for separate approval when requested |
 
-**Resume here.** [Slice 01](docs/slices/01-rogue-bar.md) passed 22 offline Lua scenarios and the ZIP checks. Follow the [test installation instructions](README.md) and collect live results before marking Finished. Read [engineering rules](AGENTS.md), [research and design](docs/RESEARCH.md) and [data proposals](docs/DATA.md).
+**Resume here.** LJay confirmed the [Slice 01](docs/slices/01-rogue-bar.md) ZIP worked as expected on a rogue and another class. The command decisions below apply to future slices. Slice 02 awaits its own plan and approval.
 
 ## How to read the plan
 
@@ -26,10 +26,10 @@ Only rogues get the shop, service settings and commands, customer jobs, skill an
 
 | # | Player outcome and proof | Needs | Approval | Stage |
 | --- | --- | --- | --- | --- |
-| [01](docs/slices/01-rogue-bar.md) | **Check the installation on any class.** A rogue sees the two-row version bar at login. Other classes can open the personal view with /wlp. Verify the class boundary on character changes. | None | Approved 2026-12-28 | Finish |
-| 02 | **Open and close shop as a rogue.** Start closed. A click, /wlp open or /wlp close changes state. Show elapsed time while open. Use /wlp bar to hide or restore the bar without changing shop state. Verify that other classes get only personal commands and controls. | 01 | Pending | — |
+| [01](docs/slices/01-rogue-bar.md) | **Check the installation on any class.** A rogue sees the two-row version bar at login. Other classes can open the personal view with /wlp. Verify the class boundary on character changes. | None | Approved 2026-12-28 | Finished |
+| 02 | **Open, close and position the rogue shop.** Start closed. A click, /wlp open or /wlp close changes state. Show elapsed time while open. Drag the bar, restore its default position with /wlp reset and show it with /wlp bar. Check that repeated show commands keep it visible and that moving, hiding and resetting preserve shop state. | 01 | Pending | — |
 | 03 | **Find a first buyer in Trade.** While open, show a clear English service request with sender and age. Exclude own lines, sellers, recruitment, unrelated questions, ignored players and duplicate deliveries. Closing stops intake. | 02 | Pending | — |
-| 04 | **Choose where to listen.** On rogues, /wlp opens left-navigation settings and /wlp bar controls the bar. Select General, Trade, Services, TradeLocal, Say, Yell, Guild and direct whispers independently. Verify renumbering and saved choices. Other classes retain the personal view. | 03 | Pending | — |
+| 04 | **Configure the shop.** On rogues, /wlp and the settings button open settings. Add a bar scale slider and Reset Position button. Save position and scale per character. Select General, Trade, Services, TradeLocal, Say, Yell, Guild and direct whispers independently. Verify renumbering and saved choices. Other classes retain the personal view. | 03 | Pending | — |
 | 05 | **Read the request correctly.** Recognize links, names, slang and explicit rank or quantity. Give clear buyers and plausible manual leads distinct labels. Explain excluded offers and unrelated lines through a local preview without sending or recording anything. | 04 | Pending | — |
 | 06 | **Handle travel and AFK.** Show the current city, offer a decision on departure, close on confirmed AFK by default and require explicit reopening. Check transfers, loading screens and stale prompts. | 02, 04 | Pending | — |
 
@@ -97,7 +97,7 @@ Before the first persistent setting in 04, and before each new record or export,
 | --- | --- |
 | Strict first invite (38) | The only optional automation proposed. Never enable automatically. No keyword bypass, automatic decline or return invite. |
 | LFG, Battle.net character resolution, closed-shop demand sampling | Extra sources and privacy exposure. Default to the selected English channels while open. |
-| Capital arrival prompts with countdowns, minimap launcher, adjustable bar scale, key bindings, demonstration cards | Useful conveniences after basic recovery, combat behavior and custody protections work. |
+| Capital arrival prompts with countdowns, minimap launcher, key bindings, demonstration cards | Useful conveniences after basic recovery, combat behavior and custody protections work. |
 | Competitor alerts, local advertiser muting, ad attribution corrections and a Trade again shortcut | Require separate controls for notification, correction and contact. |
 | Fishing chests, world footlockers, skill-up bands and per-box tip allocations | Need verified source data and attribution rules. Allocations must never appear as observed payments. |
 | Legacy profile migration, version history, approved family icon and community links | Require explicit compatibility, rights and content decisions. |
@@ -122,6 +122,6 @@ A small event handler reads WoW data and passes ordinary values to a decision fu
 
 ### Decisions for the next session
 
-- The proposed first bar is an installation check. Slice 02 adds /wlp bar for rogues. Slice 04 changes bare /wlp to open rogue settings. On other classes /wlp opens the personal view, which becomes My boxes in 33.
-- Installed Forever files indicate 1.60.1 build 71619, enUS. The development manifest targets interface 16001. Run **python build.py** using Python 3.12 and the local Lupa 2.6 Lua 5.1 runner. The first live check is still due.
+- LJay approved the command behavior on 2026-12-28. In 02, **/wlp bar** always shows the rogue shop bar and **/wlp reset** restores its default position. In 04, **/wlp** opens settings and the Reset Position button uses the same action as the command. Position reset preserves scale and other preferences. Other classes keep personal access only.
+- Installed Forever files indicate 1.60.1 build 71619, enUS. The development manifest targets interface 16001. Run **python build.py** using Python 3.12 and the local Lupa 2.6 Lua 5.1 runner. LJay confirmed both class paths in 0.1.0-dev.1.
 - The first persistence discussion belongs to 04. The proposed rolling five-minute grouping, privacy choices and treatment of mail in reports are recorded in [DATA.md](docs/DATA.md). They are not schema approval.

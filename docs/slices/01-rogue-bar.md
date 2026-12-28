@@ -4,7 +4,7 @@
 
 | Priority | Approval | Current stage | Next stage | Progress |
 | --- | --- | --- | --- | --- |
-| P0 | LJay approved A · 2026-12-28 | Finish | Finished | Offline checks passed, live evidence pending |
+| P0 | LJay approved A · 2026-12-28 | Finished | — | Offline checks passed and LJay confirmed both class paths in game |
 
 Approval covers only the scope below. Stop after this slice.
 
@@ -61,7 +61,7 @@ Read the addon version from package metadata and the game version and build from
 
 ## Acceptance criteria and offline checks
 
-The [Lua simulation](../../tests/slice01.lua) exercises 01-A through 01-E and the [packaging checks](../../tests/packaging.py) cover 01-F. See the results below for the live checks still required.
+The [Lua simulation](../../tests/slice01.lua) exercises 01-A through 01-E and the [packaging checks](../../tests/packaging.py) cover 01-F. The results below distinguish offline coverage from player feedback.
 
 | ID | Observable acceptance criterion | Offline scenario |
 | --- | --- | --- |
@@ -95,13 +95,14 @@ The [Lua simulation](../../tests/slice01.lua) exercises 01-A through 01-E and th
 | 2026-12-28 | Entered Verify. Verify Forever startup and offline test prerequisites. |
 | 2026-12-28 | Entered Finish. Implement 01 and record offline and live results. |
 | 2026-12-28 | Built the 0.1.0-dev.1 test package. Python 3.12.3 ran 22 Lua 5.1 scenarios and packaging checks successfully with **python build.py**. Simulated missing runner also stopped the build. |
+| 2026-12-28 | Finished after LJay tested the ZIP on a rogue and another class and confirmed expected behavior on both. Dragging and /wlp reset belong to 02. Settings, a position reset button and bar scale belong to 04. |
 
 ### Evidence for 0.1.0-dev.1
 
 The [local ZIP](../../dist/WootyLockpickingV2-0.1.0-dev.1.zip) contains the manifest, UI/Bar.lua and Startup.lua in order. SHA-256 is `5674e9f200ceaf820e171096d5acbb1a302adcd12f7024259a5bc36a99d0932e`.
 
-| Check | Result | Remaining evidence |
+| Check | Result | Evidence scope |
 | --- | --- | --- |
-| 01-A through 01-E | 22 simulated scenarios passed | Run steps 1–6 in Forever and record actual results by class and scale. |
-| 01-F | Archive layout, reproducibility and negative inputs passed | Confirm the AddOns list recognizes the extracted folder in step 2. |
-| Live English Forever | Pending · client closed at inspection | Record project, locale, interface, build, scale, visibility, /wlp, hover, close, travel, reload and any Lua errors. |
+| 01-A through 01-E | 22 simulated scenarios passed | Lua 5.1 fake client |
+| 01-F | Archive layout, reproducibility and negative inputs passed | Repeatable development ZIP |
+| Live Forever | LJay confirmed expected behavior on both classes | Player report covers the rogue and non-rogue workflows. Exact client diagnostics, scale and individual checklist observations were not supplied. |
