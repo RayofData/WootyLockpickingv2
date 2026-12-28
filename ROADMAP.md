@@ -6,9 +6,9 @@
 
 | Roadmap approval | Active slice | Progress | Next permitted work |
 | --- | --- | --- | --- |
-| Approved | 01 · Verify | 0 of 39 core slices Finished | Verify Forever startup and offline test prerequisites |
+| Approved | 01 · Finish | 0 of 39 core slices Finished | Verify 0.1.0-dev.1 in Forever on a rogue and another class |
 
-**Resume here.** Work only on [01](docs/slices/01-rogue-bar.md). Read [engineering rules](AGENTS.md), [research and design](docs/RESEARCH.md) and [data proposals](docs/DATA.md).
+**Resume here.** [Slice 01](docs/slices/01-rogue-bar.md) passed 22 offline Lua scenarios and the ZIP checks. Follow the [test installation instructions](README.md) and collect live results before marking Finished. Read [engineering rules](AGENTS.md), [research and design](docs/RESEARCH.md) and [data proposals](docs/DATA.md).
 
 ## How to read the plan
 
@@ -26,7 +26,7 @@ Only rogues get the shop, service settings and commands, customer jobs, skill an
 
 | # | Player outcome and proof | Needs | Approval | Stage |
 | --- | --- | --- | --- | --- |
-| [01](docs/slices/01-rogue-bar.md) | **Check the installation on any class.** A rogue sees the two-row version bar at login. Other classes can open the personal view with /wlp. Verify the class boundary on character changes. | None | Approved 2026-12-28 | Verify |
+| [01](docs/slices/01-rogue-bar.md) | **Check the installation on any class.** A rogue sees the two-row version bar at login. Other classes can open the personal view with /wlp. Verify the class boundary on character changes. | None | Approved 2026-12-28 | Finish |
 | 02 | **Open and close shop as a rogue.** Start closed. A click, /wlp open or /wlp close changes state. Show elapsed time while open. Use /wlp bar to hide or restore the bar without changing shop state. Verify that other classes get only personal commands and controls. | 01 | Pending | — |
 | 03 | **Find a first buyer in Trade.** While open, show a clear English service request with sender and age. Exclude own lines, sellers, recruitment, unrelated questions, ignored players and duplicate deliveries. Closing stops intake. | 02 | Pending | — |
 | 04 | **Choose where to listen.** On rogues, /wlp opens left-navigation settings and /wlp bar controls the bar. Select General, Trade, Services, TradeLocal, Say, Yell, Guild and direct whispers independently. Verify renumbering and saved choices. Other classes retain the personal view. | 03 | Pending | — |
@@ -110,8 +110,8 @@ A small event handler reads WoW data and passes ordinary values to a decision fu
 
 | Proposed path | Responsibility and when to introduce it |
 | --- | --- |
-| AGENTS.md, ROADMAP.md, docs/ | Rules, ordered work, evidence, data proposals and one numbered specification per requested slice. These are the only current files. |
-| WootyLockpickingV2/ | Proposed isolated development addon folder. Use a matching manifest name, LJay as author and Wooty Lockpicking as display name. If 0.8.5 is installed, keep its folder untouched and disable that addon for testing. Review the long-term package identity before distribution. |
+| AGENTS.md, ROADMAP.md, docs/ | Rules, ordered work, evidence, data proposals and one numbered specification per requested slice. |
+| WootyLockpickingV2/ | Isolated development addon folder. The matching manifest lists LJay as author and Wooty Lockpicking as display name. Disable the installed 0.8.5 addon for testing. Review the long-term package identity before distribution. |
 | WootyLockpickingV2/Startup.lua | Minimal startup, class check and slash entry point. Pass a private namespace to files in explicit manifest order. |
 | WootyLockpickingV2/UI/ | Start with Bar.lua alone. Add separate settings, cards, trade and report views as needed. Extract shared styles or controls once multiple views actually use them. |
 | WootyLockpickingV2/Events/ | Introduce small adapters with the first service events. Check restrictions and normalize chat, trade, bag or mail inputs once. Keep click-dependent actions on the original player click. |
@@ -123,5 +123,5 @@ A small event handler reads WoW data and passes ordinary values to a decision fu
 ### Decisions for the next session
 
 - The proposed first bar is an installation check. Slice 02 adds /wlp bar for rogues. Slice 04 changes bare /wlp to open rogue settings. On other classes /wlp opens the personal view, which becomes My boxes in 33.
-- The working platform target is Forever 1.60.1 with interface 16001, subject to live confirmation. Python 3.12 appeared on PATH in planning. No Lua, LuaJIT or luac command was found there. Verify an available local runner after approval. No dependencies were installed.
+- Installed Forever files indicate 1.60.1 build 71619, enUS. The development manifest targets interface 16001. Run **python build.py** using Python 3.12 and the local Lupa 2.6 Lua 5.1 runner. The first live check is still due.
 - The first persistence discussion belongs to 04. The proposed rolling five-minute grouping, privacy choices and treatment of mail in reports are recorded in [DATA.md](docs/DATA.md). They are not schema approval.

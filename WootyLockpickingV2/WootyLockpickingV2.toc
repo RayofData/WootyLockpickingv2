@@ -1,0 +1,8 @@
+## Interface: 16001
+## Title: |cfffff569Wooty|r |cffffffffLockpicking|r
+## Author: LJay
+## Version: 0.1.0-dev.1
+## Notes: Type /wlp to show or hide the version bar.
+
+UI\Bar.lua
+Startup.lua

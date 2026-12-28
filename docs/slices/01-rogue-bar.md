@@ -4,7 +4,7 @@
 
 | Priority | Approval | Current stage | Next stage | Progress |
 | --- | --- | --- | --- | --- |
-| P0 | LJay approved A · 2026-12-28 | Verify | Finish | Investigating client and runner |
+| P0 | LJay approved A · 2026-12-28 | Finish | Finished | Offline checks passed, live evidence pending |
 
 Approval covers only the scope below. Stop after this slice.
 
@@ -41,9 +41,9 @@ Use the screenshot's approximate 504 × 68 footprint at normal scale, thin yello
 - Python 3.12 was discoverable during planning. Lua, LuaJIT and luac were not on PATH. During Verify, identify an available compatible offline runner and record its version. Use a small fake WoW environment. A missing runner must be reported as a failed prerequisite, never a passed check.
 - Use the [visual notes](../RESEARCH.md#screenshot-measurements-and-visual-direction) and the user image where available. Check the actual scale and legibility in game. No external art dependency.
 
-## Proposed implementation and file responsibilities
+## Implementation and file responsibilities
 
-These are future paths only. Keep the first package to one manifest and two runtime files.
+The first package contains the manifest and two runtime files below. The [build instructions](../../README.md) describe setup and local installation.
 
 | File | Responsibility |
 | --- | --- |
@@ -59,11 +59,11 @@ Future rogue features must check the class before creating controls, handling co
 
 Read the addon version from package metadata and the game version and build from the client. Do not hardcode the screenshot version or substitute an expected build for missing data. Keep decision logic in startup and rendering in the bar. No general framework, separate theme library or database is needed.
 
-## Acceptance criteria and planned offline checks
+## Acceptance criteria and offline checks
 
-All checks below are proposed cases. No tests exist yet.
+The [Lua simulation](../../tests/slice01.lua) exercises 01-A through 01-E and the [packaging checks](../../tests/packaging.py) cover 01-F. See the results below for the live checks still required.
 
-| ID | Observable acceptance criterion | Offline scenario after approval |
+| ID | Observable acceptance criterion | Offline scenario |
 | --- | --- | --- |
 | 01-A | A rogue sees exactly one bar with correct metadata. | Simulate rogue login, repeat the login event and enter the world twice. Expect one view and one command registration. Change supplied metadata and confirm labels follow it. |
 | 01-B | Every other class can open Personal on demand. | Simulate a mage and a warrior, including a misleading class display name. Check quiet login, one /wlp registration, correct Personal label, close and restore. Check that /wlp open and /wlp close yield only a personal usage hint. Verify zero rogue controls, service listeners, writes or outbound messages. |
@@ -75,7 +75,7 @@ All checks below are proposed cases. No tests exist yet.
 ## In-game verification plan
 
 1. Use an authorized, isolated test install. Back up any affected copy before changes. Disable the previous addon and other /wlp owners. Confirm a single matching folder and manifest in the ZIP. Record the test package version, English locale, client build, interface and UI scale.
-2. Load on a rogue. Check the AddOns list, LJay credit, one bar, true version and client build. No errors, duplicate UI, service alerts or outgoing messages should appear.
+2. Load on a rogue. Check the AddOns list, LJay credit, one Rogue bar, v0.1.0-dev.1 and matching client version and build. Capture any errors, extra frames, alerts or outgoing messages.
 3. Hover and click ×. Type /wlp to restore, then toggle repeatedly. Try an unknown argument. Verify the local hint, unchanged visibility and no extra frames.
 4. Hide and reload the UI. Expect one visible bar. Change zones. Visibility must not reset on travel. Inspect normal and larger UI/text scales against the screenshot. Check clipping, contrast, hover behavior and clickable area.
 5. Log into another class with the addon enabled. Confirm quiet login. Type /wlp and check one Personal bar with accurate version information. Close and reopen. Try /wlp open and /wlp close. Expect a local personal usage hint and unchanged visibility. Confirm rogue controls and service activity are absent. Reload and verify the hidden default.
@@ -85,12 +85,23 @@ All checks below are proposed cases. No tests exist yet.
 
 - **Collision risk.** The previous implementation also uses /wlp. Distinct folder names alone cannot isolate two active slash handlers. Verify what the client can detect safely and document any remaining limitation.
 - **Visual risk.** The screenshot uses a more complete product. This slice compares typography, color, density and interactions only. Real features replace the diagnostic row as approved.
-- **Open questions for Verify.** Which exact client build is available, does startup ever need the fallback event, and which compatible test runner is available? No storage or branding decision is needed to approve this scope.
+- **Verified prerequisites.** [Slice 01 research](../RESEARCH.md#slice-01--verify--2026-12-28) records local 1.60.1.71619 enUS files and Lua 5.1 through Lupa 2.6. The missing-class scenario permits one retry at world entry. Live class timing remains to be observed.
 
 | Date | Record |
 | --- | --- |
 | 2026-12-28 | Initial plan prepared. No approval recorded. Next action is LJay's decision. |
-| 2026-12-28 | LJay approved the roadmap and requested personal box loot statistics on all classes. Revised 01 gives every class /wlp and reserves service features for rogues. Proposed quiet startup for other classes awaits slice approval. |
-
+| 2026-12-28 | LJay approved the roadmap and requested personal box loot statistics on all classes. Revised 01 gives every class /wlp and reserves service features for rogues. |
 | 2026-12-28 | Approved A and entered Build. Check the Forever login and class APIs, slash conflicts, visual scaling, local Lua runner and ZIP layout. |
 | 2026-12-28 | Entered Verify. Verify Forever startup and offline test prerequisites. |
+| 2026-12-28 | Entered Finish. Implement 01 and record offline and live results. |
+| 2026-12-28 | Built the 0.1.0-dev.1 test package. Python 3.12.3 ran 22 Lua 5.1 scenarios and packaging checks successfully with **python build.py**. Simulated missing runner also stopped the build. |
+
+### Evidence for 0.1.0-dev.1
+
+The [local ZIP](../../dist/WootyLockpickingV2-0.1.0-dev.1.zip) contains the manifest, UI/Bar.lua and Startup.lua in order. SHA-256 is `5674e9f200ceaf820e171096d5acbb1a302adcd12f7024259a5bc36a99d0932e`.
+
+| Check | Result | Remaining evidence |
+| --- | --- | --- |
+| 01-A through 01-E | 22 simulated scenarios passed | Run steps 1–6 in Forever and record actual results by class and scale. |
+| 01-F | Archive layout, reproducibility and negative inputs passed | Confirm the AddOns list recognizes the extracted folder in step 2. |
+| Live English Forever | Pending · client closed at inspection | Record project, locale, interface, build, scale, visibility, /wlp, hover, close, travel, reload and any Lua errors. |
